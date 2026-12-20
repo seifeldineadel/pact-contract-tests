@@ -1,0 +1,41 @@
+name: contracts
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  consumer:
+    # Generates the pact from the web client's tests.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:consumer
+      - uses: actions/upload-artifact@v4
+        with: { name: pacts, path: pacts/ }
+      # With a broker, publish instead of passing a file between jobs:
+      # - run: npx pact-broker publish pacts --consumer-app-version ${{ github.sha }} --branch ${{ github.ref_name }}
+      #   env: { PACT_BROKER_BASE_URL: ${{ vars.PACT_BROKER_BASE_URL }}, PACT_BROKER_TOKEN: ${{ secrets.PACT_BROKER_TOKEN }} }
+
+  provider:
+    # Replays the pact against the real API. Fails if the API breaks the web client.
+    needs: consumer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { name: pacts, path: pacts/ }
+      - run: npm run test:provider
+        env:
+          GIT_SHA: ${{ github.sha }}
+      # Then gate deploys on compatibility:
+      # - run: npx pact-broker can-i-deploy --pacticipant quickcart-api --version ${{ github.sha }} --to-environment production

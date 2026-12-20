@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuickCart</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header><h1>QuickCart</h1><span id="who" data-testid="current-user"></span><button id="logout" hidden>Log out</button></header>
+
+<main>
+  <section id="login-view" aria-labelledby="login-title">
+    <h2 id="login-title">Sign in</h2>
+    <form id="login-form" novalidate>
+      <label>Email <input id="email" name="email" type="email" autocomplete="username" required></label>
+      <label>Password <input id="password" name="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit">Sign in</button>
+      <p id="login-error" role="alert" class="error"></p>
+    </form>
+  </section>
+
+  <section id="shop-view" hidden aria-labelledby="shop-title">
+    <h2 id="shop-title">Products</h2>
+    <label>Search <input id="search" type="search" placeholder="Search products"></label>
+    <ul id="products" class="grid"></ul>
+    <aside aria-labelledby="cart-title">
+      <h2 id="cart-title">Cart</h2>
+      <ul id="cart"></ul>
+      <p>Total: <strong id="cart-total" data-testid="cart-total">$0.00</strong></p>
+      <button id="checkout" disabled>Place order</button>
+      <p id="checkout-error" role="alert" class="error"></p>
+    </aside>
+  </section>
+
+  <section id="confirm-view" hidden aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Order confirmed</h2>
+    <p>Order <code id="order-id" data-testid="order-id"></code> for <strong id="order-total" data-testid="order-total"></strong></p>
+    <button id="continue">Continue shopping</button>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

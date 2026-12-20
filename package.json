@@ -1,0 +1,20 @@
+{
+  "name": "pact-contract-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Consumer-driven contract tests (Pact) between a web client and the QuickCart orders API.",
+  "type": "module",
+  "scripts": {
+    "test:consumer": "vitest run consumer",
+    "test:provider": "vitest run provider",
+    "test": "npm run test:consumer && npm run test:provider",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@pact-foundation/pact": "^17.1.5",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
