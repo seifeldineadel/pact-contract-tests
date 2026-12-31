@@ -61,4 +61,4 @@ There were 2 pact failures
 The consumer job generates the pact, and the provider job verifies it. With a Pact Broker or PactFlow, the commented-out steps publish pacts and verification results and run `can-i-deploy`. A provider release is then blocked when it would break a consumer version that is already in production.
 
 ---
-Built by Seif Adel, QA Automation Engineer. See also: [Playwright framework](../playwright-ts-qa-framework), [k6 performance tests](../k6-performance-tests) and [Go API tests](../go-api-tests).
+Built by Seif Adel, QA Automation Engineer. See also: [Playwright framework](https://github.com/seifeldineadel/playwright-ts-qa-framework), [k6 performance tests](https://github.com/seifeldineadel/k6-performance-tests) and [Go API tests](https://github.com/seifeldineadel/go-api-tests).
